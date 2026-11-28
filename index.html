@@ -13,7 +13,11 @@
 <body>
 <div id="msg">Returning to TriCoach…</div>
 <script>
-  var target = "tricoach://withings-callback" + window.location.search;
+  var params = new URLSearchParams(window.location.search);
+  var fromWeb = (params.get("state") || "").indexOf("web-") === 0;
+  var target = fromWeb
+    ? "https://kristines-macbook.tail22093b.ts.net:8443/withings/callback" + window.location.search
+    : "tricoach://withings-callback" + window.location.search;
   document.getElementById("msg").innerHTML =
     'Returning to TriCoach… <br><br><a href="' + target + '">Tap here if nothing happens</a>';
   window.location.replace(target);
